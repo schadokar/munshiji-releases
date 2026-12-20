@@ -11,7 +11,7 @@ macOS and Linux:
 curl -fsSL https://raw.githubusercontent.com/schadokar/munshiji-releases/main/install.sh | sh
 ```
 
-Windows (PowerShell):
+Windows (PowerShell), for both x64 and ARM PCs:
 
 ```powershell
 irm https://raw.githubusercontent.com/schadokar/munshiji-releases/main/install.ps1 | iex

@@ -29,9 +29,11 @@
             if ($ver -notlike 'v*') { throw 'Could not find the latest version. Set MUNSHIJI_VERSION (for example v1.0.0).' }
         }
 
-        $name = "munshiji_${ver}_windows_amd64.zip"
+        $arch = 'amd64'
+        if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64' -or $env:PROCESSOR_ARCHITEW6432 -eq 'ARM64') { $arch = 'arm64' }
+        $name = "munshiji_${ver}_windows_${arch}.zip"
         New-Item -ItemType Directory -Path $tmp | Out-Null
-        Write-Host "Downloading munshiji $ver (windows_amd64)"
+        Write-Host "Downloading munshiji $ver (windows_${arch})"
         Invoke-WebRequest -UseBasicParsing -Uri "$base/download/$ver/$name" -OutFile "$tmp\$name"
         Invoke-WebRequest -UseBasicParsing -Uri "$base/download/$ver/checksums.txt" -OutFile "$tmp\checksums.txt"
 
@@ -45,7 +47,7 @@
         New-Item -ItemType Directory -Force -Path $dir | Out-Null
         $exe = Join-Path $dir 'munshiji.exe'
         $new = "$exe.new"
-        Copy-Item "$tmp\munshiji_${ver}_windows_amd64\munshiji.exe" $new -Force
+        Copy-Item "$tmp\munshiji_${ver}_windows_${arch}\munshiji.exe" $new -Force
         try {
             Move-Item $new $exe -Force
         } catch {
